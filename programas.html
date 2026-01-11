@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="courses.pageTitle">Cursos | RC Asesorías y Capacitación Industrial</title>
+
+  <!-- Si ya tienes estilos globales y quieres mantenerlos: -->
+  <!-- <link rel="stylesheet" href="style.css" /> -->
+  <!-- <link rel="stylesheet" href="components.css" /> -->
+
+  <link rel="stylesheet" href="components.css" />
+  <link rel="stylesheet" href="whatsapp-float.css" />
+  <link rel="stylesheet" href="programas.css" />
+  <link rel="stylesheet" href="back-to-top.css">
+  
+
+
+  <link rel="icon" href="imagenes/RClogo.png" type="image/png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+
+<body>
+  <!-- Si usas header/footer inyectados, deja estos containers -->
+  <div id="header-container"></div>
+
+  <main class="page">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="kicker" data-i18n="courses.kicker">Oferta de formación</p>
+        <h1 class="title" data-i18n="courses.title">Catálogo de Cursos</h1>
+        <p class="subtitle" data-i18n="courses.subtitle">
+          Programas de capacitación industrial enfocados en seguridad, operación segura, normatividad y salud
+          ocupacional.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="index.html#contacto">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span data-i18n="courses.ctaPrimary">Solicitar información</span>
+          </a>
+          <a class="btn btn-ghost" href="#catalogo">
+            <i class="fa-solid fa-list-check"></i>
+            <span data-i18n="courses.ctaSecondary">Ver cursos</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFO STRIP -->
+    <section class="strip" aria-label="Resumen">
+      <div class="strip-inner">
+        <div class="strip-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div>
+            <p class="strip-title" data-i18n="courses.strip.1.title">Enfoque preventivo</p>
+            <p class="strip-text" data-i18n="courses.strip.1.text">Reduce riesgos con buenas prácticas y cumplimiento.</p>
+          </div>
+        </div>
+
+        <div class="strip-item">
+          <i class="fa-solid fa-helmet-safety"></i>
+          <div>
+            <p class="strip-title" data-i18n="courses.strip.2.title">Capacitación aplicada</p>
+            <p class="strip-text" data-i18n="courses.strip.2.text">Contenido práctico para operación y seguridad.</p>
+          </div>
+        </div>
+
+        <div class="strip-item">
+          <i class="fa-solid fa-clipboard-check"></i>
+          <div>
+            <p class="strip-title" data-i18n="courses.strip.3.title">Alineación normativa</p>
+            <p class="strip-text" data-i18n="courses.strip.3.text">Temas clave de NOM y estándares industriales.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATALOGO -->
+    <section class="catalogo" id="catalogo" aria-label="Catálogo de cursos">
+      <div class="section-head">
+        <h2 data-i18n="courses.sectionTitle">Cursos disponibles</h2>
+        <p data-i18n="courses.sectionSubtitle">
+          Selecciona el curso de tu interés y solicita información para fechas, modalidad y costos.
+        </p>
+      </div>
+
+      <!-- CONTROLES (PRO) -->
+      <div class="controls" aria-label="Controles de búsqueda y filtros">
+        <div class="control">
+          <label class="control-label" for="search" data-i18n="programs.controls.searchLabel">Buscar</label>
+          <div class="control-input">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="search" type="text" placeholder="Ej. montacargas, LOTO, NOM-035…"
+              data-i18n="programs.controls.searchPlaceholder" data-i18n-attr="placeholder">
+          </div>
+        </div>
+
+        <div class="control">
+          <label class="control-label" for="programFilter" data-i18n="programs.controls.programLabel">Programa</label>
+          <select id="programFilter">
+            <option value="all" data-i18n="programs.controls.allPrograms">Todos</option>
+            <option value="seguridad-industrial" data-i18n="program.seguridadIndustrial">Seguridad industrial</option>
+            <option value="seguridad" data-i18n="program.seguridad">Seguridad</option>
+            <option value="operacion-maquinas" data-i18n="program.operacionMaquinas">Operación de máquinas y herramientas</option>
+            <option value="electricidad" data-i18n="program.electricidadGeneral">Electricidad general</option>
+            <option value="salud" data-i18n="program.salud">Salud</option>
+            <option value="higiene-seguridad" data-i18n="program.higieneSeguridad">Higiene y seguridad en el trabajo</option>
+          </select>
+        </div>
+
+        <div class="control">
+          <label class="control-label" for="hoursFilter" data-i18n="programs.controls.hoursLabel">Horas</label>
+          <select id="hoursFilter">
+            <option value="all" data-i18n="programs.controls.allHours">Todas</option>
+            <option value="8">8</option>
+            <option value="10">10</option>
+            <option value="12">12</option>
+            <option value="16">16</option>
+            <option value="24">24</option>
+          </select>
+        </div>
+
+        <div class="control control--reset">
+          <button class="btn-reset" id="resetFilters" type="button">
+            <i class="fa-solid fa-rotate-left"></i>
+            <span data-i18n="programs.controls.reset">Limpiar</span>
+          </button>
+
+          <div class="results" aria-live="polite">
+            <span id="resultsCount">0</span>
+            <span data-i18n="programs.controls.results">resultados</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid" role="list">
+        <!-- 1 -->
+        <article class="card" role="listitem" data-program="seguridad-industrial" data-hours="8"
+          data-bg="imagenes/carta1.webp">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridadIndustrial">Seguridad industrial</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.001.title">Básico de seguridad industrial</h3>
+            <p class="card-desc" data-i18n="course.001.desc">Introducción a riesgos comunes, buenas prácticas y reglas
+              básicas para un entorno industrial seguro.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="card" role="listitem" data-program="seguridad-industrial" data-hours="8"
+          data-bg="imagenes/carta2.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridadIndustrial">Seguridad industrial</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.002.title">Trabajos en altura</h3>
+            <p class="card-desc" data-i18n="course.002.desc">Uso correcto de arnés, líneas de vida y procedimientos para
+              prevenir caídas y accidentes.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="card" role="listitem" data-program="seguridad-industrial" data-hours="16"
+          data-bg="imagenes/carta3.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridadIndustrial">Seguridad industrial</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 16</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.003.title">Prevención y protección contra incendios</h3>
+            <p class="card-desc" data-i18n="course.003.desc">Identificación de riesgos de fuego, control de conatos y
+              medidas de protección para emergencias.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="16"
+          data-bg="imagenes/carta4.webp">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 16</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.004.title">Seguridad en el uso y operación de grúas y maquinaria</h3>
+            <p class="card-desc" data-i18n="course.004.desc">Principios de operación segura, inspección previa y
+              prevención de incidentes durante maniobras.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta5.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.005.title">Equipo de protección personal (EPP)</h3>
+            <p class="card-desc" data-i18n="course.005.desc">Selección, uso y cuidado del EPP según el riesgo para
+              proteger al trabajador y cumplir lineamientos.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta6.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.006.title">Seguridad en el uso de herramientas manuales y eléctricas</h3>
+            <p class="card-desc" data-i18n="course.006.desc">Técnicas de uso seguro, inspección y prevención de lesiones
+              por mal manejo de herramientas.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="card" role="listitem" data-program="seguridad-industrial" data-hours="10"
+          data-bg="imagenes/carta7.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridadIndustrial">Seguridad industrial</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 10</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.007.title">Formación de supervisor de seguridad industrial e higiene</h3>
+            <p class="card-desc" data-i18n="course.007.desc">Rol del supervisor, recorridos, reportes y acciones
+              preventivas para mantener condiciones seguras.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta8.png">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.008.title">Sistema Globalmente Armonizado (SGA)</h3>
+            <p class="card-desc" data-i18n="course.008.desc">Clasificación y comunicación de peligros químicos: etiquetas,
+              pictogramas y hojas de seguridad.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 9 -->
+        <article class="card" role="listitem" data-program="operacion-maquinas" data-hours="8"
+          data-bg="imagenes/carta9.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.operacionMaquinas">Operación de máquinas y herramientas</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.009.title">Operación de montacargas</h3>
+            <p class="card-desc" data-i18n="course.009.desc">Operación segura, estabilidad de carga, inspección diaria y
+              maniobras para evitar accidentes.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 10 -->
+        <article class="card" role="listitem" data-program="operacion-maquinas" data-hours="16"
+          data-bg="imagenes/carta10.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.operacionMaquinas">Operación de máquinas y herramientas</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 16</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.010.title">Operación de maquinaria pesada</h3>
+            <p class="card-desc" data-i18n="course.010.desc">Buenas prácticas de operación, zonas seguras, señalización y
+              control de riesgos en sitio.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 11 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta11.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.011.title">Operación de plataformas de elevación</h3>
+            <p class="card-desc" data-i18n="course.011.desc">Inspección del equipo, uso de arnés y procedimientos para
+              elevación segura en altura.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 12 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="10"
+          data-bg="imagenes/carta12.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 10</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.012.title">Uso y manejo seguro de amoniaco</h3>
+            <p class="card-desc" data-i18n="course.012.desc">Riesgos del amoniaco, manejo seguro, EPP, control de fugas y
+              respuesta a emergencias.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 13 -->
+        <article class="card" role="listitem" data-program="electricidad" data-hours="8"
+          data-bg="imagenes/carta13.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.electricidadGeneral">Electricidad general</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.013.title">Trabajos eléctricos</h3>
+            <p class="card-desc" data-i18n="course.013.desc">Riesgos eléctricos, medidas de control, herramientas básicas
+              y prácticas seguras de trabajo.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 14 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta14.png">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.014.title">Trabajos en caliente (corte y soldadura)</h3>
+            <p class="card-desc" data-i18n="course.014.desc">Control de chispas y fuentes de ignición, permisos de trabajo
+              y prevención de incendios.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 15 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta15.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.015.title">Bloqueo y etiquetado (LOTO)</h3>
+            <p class="card-desc" data-i18n="course.015.desc">Procedimientos para aislar energías peligrosas y evitar
+              arranques inesperados durante mantenimiento.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 16 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta16.webp">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.016.title">Manejo y uso de extintores</h3>
+            <p class="card-desc" data-i18n="course.016.desc">Tipos de fuego, selección de extintor y técnica de uso para
+              control de conatos.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 17 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="12"
+          data-bg="imagenes/carta17.webp">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 12</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.017.title">Seguridad en la operación de grúas viajeras y polipastos</h3>
+            <p class="card-desc" data-i18n="course.017.desc">Inspección, señalización, límites de carga y maniobras
+              seguras para izaje interno.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 18 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="10"
+          data-bg="imagenes/carta18.webp">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 10</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.018.title">Trabajos en espacios confinados</h3>
+            <p class="card-desc" data-i18n="course.018.desc">Evaluación de atmósferas, permisos, rescate y controles para
+              ingreso seguro.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 19 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta19.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.019.title">Radiaciones ionizantes (NOM-012-STPS-2012)</h3>
+            <p class="card-desc" data-i18n="course.019.desc">Conceptos básicos, medidas de protección y control para
+              minimizar exposición y riesgos.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 20 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="16"
+          data-bg="imagenes/carta20.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 16</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.020.title">Construcción: condiciones de seguridad y salud (NOM-031-STPS-2011)</h3>
+            <p class="card-desc" data-i18n="course.020.desc">Requisitos y buenas prácticas de seguridad en obra:
+              señalización, EPP y control de riesgos.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 21 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta21.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.021.title">Uso de equipo de aire autónomo (ERA)</h3>
+            <p class="card-desc" data-i18n="course.021.desc">Inspección, colocación y uso seguro del ERA en ambientes con
+              riesgo respiratorio.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 22 -->
+        <article class="card" role="listitem" data-program="salud" data-hours="8"
+          data-bg="imagenes/carta22.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.salud">Salud</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.022.title">Primeros auxilios</h3>
+            <p class="card-desc" data-i18n="course.022.desc">Evaluación inicial, atención básica, control de hemorragias y
+              respuesta ante emergencias comunes.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 23 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta23.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.023.title">Factores de riesgo ergonómicos (NOM-036-STPS-2018)</h3>
+            <p class="card-desc" data-i18n="course.023.desc">Identificación de sobreesfuerzos, posturas y medidas para
+              prevenir lesiones musculoesqueléticas.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 24 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta24.webp">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.024.title">Zona ATEX (atmósferas explosivas)</h3>
+            <p class="card-desc" data-i18n="course.024.desc">Prevención de explosiones: clasificación de áreas, fuentes de
+              ignición y controles básicos.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 25 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta25.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.025.title">Maniobras e izajes de cargas</h3>
+            <p class="card-desc" data-i18n="course.025.desc">Planeación de izajes, roles, señalero y control de riesgos
+              durante levantamientos.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 26 -->
+        <article class="card" role="listitem" data-program="higiene-seguridad" data-hours="8"
+          data-bg="imagenes/carta26.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.higieneSeguridad">Higiene y seguridad en el trabajo</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.026.title">Lean Manufacturing y técnica 5S</h3>
+            <p class="card-desc" data-i18n="course.026.desc">Orden y mejora continua con 5S para reducir desperdicio,
+              mejorar seguridad y productividad.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 27 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="24"
+          data-bg="imagenes/carta27.webp">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 24</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.027.title">Formación de multibrigadas (PA, contra incendios, evacuación, búsqueda y rescate)</h3>
+            <p class="card-desc" data-i18n="course.027.desc">Entrenamiento integral para brigadas: respuesta coordinada,
+              evacuación y rescate en emergencias.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 28 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta28.png">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.028.title">Armado y desarmado de andamios / andamiero</h3>
+            <p class="card-desc" data-i18n="course.028.desc">Montaje seguro, inspección, anclajes y normas básicas para
+              andamios confiables.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 29 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta29.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.029.title">Eslingador / maniobrista (manejo seguro de cargas)</h3>
+            <p class="card-desc" data-i18n="course.029.desc">Selección de eslingas, ángulos de carga, señales y control de
+              riesgos en maniobras.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 30 -->
+        <article class="card" role="listitem" data-program="higiene-seguridad" data-hours="8"
+          data-bg="imagenes/carta30.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.higieneSeguridad">Higiene y seguridad en el trabajo</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.030.title">NOM-035: factores de riesgo psicosocial</h3>
+            <p class="card-desc" data-i18n="course.030.desc">Identificación, análisis y prevención de riesgos
+              psicosociales en el entorno laboral.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 31 -->
+        <article class="card" role="listitem" data-program="higiene-seguridad" data-hours="8"
+          data-bg="imagenes/carta31.webp">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.higieneSeguridad">Higiene y seguridad en el trabajo</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.031.title">NOM-030-STPS-2009: servicios preventivos de seguridad y salud</h3>
+            <p class="card-desc" data-i18n="course.031.desc">Funciones y actividades de servicios preventivos para
+              gestionar seguridad y salud en el trabajo.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 32 -->
+        <article class="card" role="listitem" data-program="higiene-seguridad" data-hours="8"
+          data-bg="imagenes/carta32.webp">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.higieneSeguridad">Higiene y seguridad en el trabajo</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.032.title">NOM-026-STPS-2008: colores, señales e identificación por fluidos</h3>
+            <p class="card-desc" data-i18n="course.032.desc">Uso de colores y señales de seguridad e higiene e
+              identificación de riesgos por tuberías.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 33 -->
+        <article class="card" role="listitem" data-program="higiene-seguridad" data-hours="8"
+          data-bg="imagenes/carta33.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.higieneSeguridad">Higiene y seguridad en el trabajo</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.033.title">NOM-019-STPS-2011: comisiones de seguridad e higiene</h3>
+            <p class="card-desc" data-i18n="course.033.desc">Constitución, integración y funcionamiento de comisiones para
+              fortalecer la prevención.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 34 -->
+        <article class="card" role="listitem" data-program="higiene-seguridad" data-hours="8"
+          data-bg="imagenes/carta34.webp">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.higieneSeguridad">Higiene y seguridad en el trabajo</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.034.title">NOM-011-STPS-2001: ruido en centros de trabajo</h3>
+            <p class="card-desc" data-i18n="course.034.desc">Control del ruido, protección auditiva y medidas para reducir
+              exposición en el trabajo.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 35 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta35.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.035.title">Manejo a la defensiva</h3>
+            <p class="card-desc" data-i18n="course.035.desc">Técnicas para anticipar riesgos, conducir con seguridad y
+              reducir incidentes en ruta.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+
+        <!-- 36 -->
+        <article class="card" role="listitem" data-program="seguridad" data-hours="8"
+          data-bg="imagenes/carta36.jpg">
+          <div class="card-bg" aria-hidden="true"></div>
+
+          <div class="card-content">
+            <div class="card-top">
+              <span class="badge" data-i18n="program.seguridad">Seguridad</span>
+              <span class="hours"><i class="fa-regular fa-clock"></i> <span data-i18n="hours.label">Horas:</span> 8</span>
+            </div>
+            <h3 class="card-title" data-i18n="course.036.title">NOM-020-STPS-2011: recipientes a presión, criogénicos y calderas</h3>
+            <p class="card-desc" data-i18n="course.036.desc">Condiciones de seguridad, operación y control de riesgos en
+              equipos sujetos a presión.</p>
+            <a class="card-btn" href="index.html#contacto" data-i18n="courses.moreInfo">Solicitar más información</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <!-- Si usas inyección de header/footer -->
+  <script src="load-components.js" defer></script>
+  <script src="header-announcement.js" defer></script>
+  <script src="back-to-top.js" defer></script>
+  <!-- Tu traductor -->
+  <script src="lang.js" defer></script>
+  <script src="programas.js" defer></script>
+
+</body>
+
+</html>

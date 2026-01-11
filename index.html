@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="page.title">RC Asesorías y Capacitación Industrial</title>
+
+  <!-- CSS del index -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- CSS de componentes: header/footer -->
+  <link rel="stylesheet" href="components.css" />
+  <link rel="stylesheet" href="whatsapp-float.css" />
+  <link rel="stylesheet" href="back-to-top.css">
+
+
+  <link rel="icon" href="imagenes/RClogo.png" type="image/png" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+
+<body>
+  <!-- Aquí se inyecta el header -->
+  <div id="header-container"></div>
+
+  <main>
+    
+    <!-- ====== 1) Carrusel: Quiénes Somos / Misión / Visión / Valores ====== -->
+    <section id="inicio" class="mv-carousel" aria-label="Carrusel institucional" tabindex="0">
+      <div class="mv-viewport">
+        <div class="mv-track">
+
+          <!-- Slide 1: Quiénes somos -->
+          <article class="mv-slide is-active" data-title="¿Quiénes Somos?">
+            <div class="mv-media" style="background-image:url('imagenes/quiensomos3.jpg');"></div>
+            <div class="mv-overlay">
+              <div class="mv-content">
+                <h2 data-i18n="mv.who.title">¿Quiénes Somos?</h2>
+                <p data-i18n="mv.who.text">
+                  Somos una Empresa Mexicana que ponemos a su disposición nuestros servicios de
+                  Asesoría, Capacitación y Servicios industriales especializado en mantenimiento y
+                  reparación, además contamos con el servicio de venta de refacciones y equipos
+                  industriales. <br><br>
+                  Para lo cual tenemos personal capacitado, con experiencia y
+                  con conocimiento de asesoría, capacitación, funcionamiento, reparación y
+                  mantenimiento en las diferentes áreas industriales. <br><br>
+                  Nuestros servicios
+                  están a su disposición y estamos en espera de que nos brinde la oportunidad de
+                  prestarles el mejor servicio y la más alta calidad.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 2: Misión -->
+          <article class="mv-slide" data-title="Misión">
+            <div class="mv-media" style="background-image:url('imagenes/mision.png');"></div>
+            <div class="mv-overlay">
+              <div class="mv-content">
+                <h2 data-i18n="mv.mission.title">Misión</h2>
+                <p data-i18n="mv.mission.text">
+                  Brindar un servicio eficiente y de calidad, manteniendo a nuestros clientes con la
+                  comodidad y seguridad, dándoles la confianza en nuestros costos competitivos y la
+                  experiencia en el asesoramiento, capacitación y mantenimiento o reparación de sus
+                  necesidades.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 3: Visión -->
+          <article class="mv-slide" data-title="Visión">
+            <div class="mv-media" style="background-image:url('imagenes/vision.webp');"></div>
+            <div class="mv-overlay">
+              <div class="mv-content">
+                <h2 data-i18n="mv.vision.title">Visión</h2>
+                <p data-i18n="mv.vision.text">
+                  Convertirnos en una empresa reconocida dentro de la industria como líder en
+                  Asesoramiento, capacitación y servicios de mantenimiento industrial, por medio de la
+                  excepcional experiencia en los trabajos realizados que se les da a nuestros
+                  clientes.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 4: Valores -->
+          <article class="mv-slide" data-title="Nuestros valores">
+            <div class="mv-media" style="background-image:url('imagenes/valores.jpg');"></div>
+            <div class="mv-overlay">
+              <div class="mv-content">
+                <h2 data-i18n="mv.values.title">Nuestros valores</h2>
+                <p data-i18n="mv.values.lead">
+                  Nuestra política de calidad en el servicio está fundamentada en los siguientes valores:
+                </p>
+
+                <ul class="mv-values">
+                  <li tabindex="0"><i class="fa-solid fa-helmet-safety"></i><span data-i18n="mv.values.security">Seguridad</span></li>
+                  <li tabindex="0"><i class="fa-solid fa-headset"></i><span data-i18n="mv.values.attention">Atención</span></li>
+                  <li tabindex="0"><i class="fa-solid fa-handshake-angle"></i><span data-i18n="mv.values.honesty">Honestidad</span></li>
+                  <li tabindex="0"><i class="fa-solid fa-couch"></i><span data-i18n="mv.values.comfort">Comodidad</span></li>
+                  <li tabindex="0"><i class="fa-solid fa-clock"></i><span data-i18n="mv.values.punctuality">Puntualidad</span></li>
+                  <li tabindex="0"><i class="fa-solid fa-spray-can-sparkles"></i><span data-i18n="mv.values.cleanliness">Limpieza</span></li>
+                  <li tabindex="0"><i class="fa-solid fa-shield-heart"></i><span data-i18n="mv.values.trust">Confianza</span></li>
+                  <li tabindex="0"><i class="fa-solid fa-user-tie"></i><span data-i18n="mv.values.presentation">Presentación</span></li>
+                </ul>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Controles -->
+      <button class="mv-btn mv-prev" type="button"
+        aria-label="Anterior"
+        data-i18n="mv.controls.prev"
+        data-i18n-attr="aria-label">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <button class="mv-btn mv-next" type="button"
+        aria-label="Siguiente"
+        data-i18n="mv.controls.next"
+        data-i18n-attr="aria-label">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <!-- Dots -->
+      <div class="mv-dots" role="tablist" aria-label="Indicadores del carrusel"></div>
+    </section>
+
+    <!-- ====== 2) Cartas servicios especializados ====== -->
+    <section id="servicios-especializados" class="cards-piramide" aria-label="Sección de cartas informativas">
+      <div class="cards-wrap">
+        <header class="cards-head">
+          <h2 data-i18n="cards.specialized.title">Nuestros Servicios Especializados.</h2>
+          <p data-i18n="cards.specialized.subtitle">Pasa el cursor (o toca) sobre cada carta para ver más información.</p>
+        </header>
+
+        <div class="cards-grid" role="list">
+
+          <!-- Card 1 -->
+          <article class="card-item" role="listitem" tabindex="0">
+            <div class="card-media" style="background-image:url('imagenes/especiales1.webp');"></div>
+            <div class="card-overlay" aria-hidden="true">
+              <div class="card-overlay-box">
+                <h3>
+                  <i class="fa-solid fa-hard-hat"></i>
+                  <span data-i18n="cards.card1.overlayTitle">En este servicio:</span>
+                </h3>
+                <p data-i18n="cards.card1.overlayText">
+                  Capacitamos al personal para fortalecer la seguridad, el cumplimiento normativo y la
+                  prevención de riesgos en entornos industriales.
+                </p>
+              </div>
+            </div>
+            <div class="card-title">
+              <span data-i18n="cards.card1.title">Asesorías y Capacitación Industrial presencial y en línea</span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card-item" role="listitem" tabindex="0">
+            <div class="card-media" style="background-image:url('imagenes/especiales2.webp');"></div>
+            <div class="card-overlay" aria-hidden="true">
+              <div class="card-overlay-box">
+                <h3>
+                  <i class="fa-solid fa-gears"></i>
+                  <span data-i18n="cards.card2.overlayTitle">En este servicio:</span>
+                </h3>
+                <p data-i18n="cards.card2.overlayText">
+                  Preparamos brigadas y diseñamos planes de emergencia para actuar de forma rápida,
+                  organizada y eficiente ante cualquier incidente.
+                </p>
+              </div>
+            </div>
+            <div class="card-title">
+              <span data-i18n="cards.card2.title">Formación de brigadas y Plan de Respuesta a Emergencias</span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card-item" role="listitem" tabindex="0">
+            <div class="card-media" style="background-image:url('imagenes/especiales3.webp');"></div>
+            <div class="card-overlay" aria-hidden="true">
+              <div class="card-overlay-box">
+                <h3>
+                  <i class="fa-solid fa-bolt-lightning"></i>
+                  <span data-i18n="cards.card3.overlayTitle">En este servicio:</span>
+                </h3>
+                <p data-i18n="cards.card3.overlayText">
+                  Diseñamos e instalamos señalética que cumple con la Normativa Mexicana, mejorando la
+                  identificación de riesgos y la seguridad en el área de trabajo.
+                </p>
+              </div>
+            </div>
+            <div class="card-title">
+              <span data-i18n="cards.card3.title">Señalética conforme a la Normativa Mexicana</span>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="card-item card-row2" role="listitem" tabindex="0">
+            <div class="card-media" style="background-image:url('imagenes/especiales4.webp');"></div>
+            <div class="card-overlay" aria-hidden="true">
+              <div class="card-overlay-box">
+                <h3>
+                  <i class="fa-solid fa-heart-circle-plus"></i>
+                  <span data-i18n="cards.card4.overlayTitle">En este servicio:</span>
+                </h3>
+                <p data-i18n="cards.card4.overlayText">
+                  Proveemos equipos certificados para la detección y combate de incendios, asegurando
+                  una respuesta oportuna ante emergencias.
+                </p>
+              </div>
+            </div>
+            <div class="card-title">
+              <span data-i18n="cards.card4.title">Suministro de extintores y detectores de humo</span>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="card-item card-row2" role="listitem" tabindex="0">
+            <div class="card-media" style="background-image:url('imagenes/especiales5.jpg');"></div>
+            <div class="card-overlay" aria-hidden="true">
+              <div class="card-overlay-box">
+                <h3>
+                  <i class="fa-solid fa-first-aid"></i>
+                  <span data-i18n="cards.card5.overlayTitle">En este servicio:</span>
+                </h3>
+                <p data-i18n="cards.card5.overlayText">
+                  Realizamos mantenimiento preventivo y correctivo para garantizar el correcto
+                  funcionamiento de equipos y sistemas de seguridad.
+                </p>
+              </div>
+            </div>
+            <div class="card-title">
+              <span data-i18n="cards.card5.title">Servicios de mantenimiento</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== 3) Carrusel servicios (programas) ====== -->
+    <section class="mv-carousel mv-carousel--services" id="services-carousel" aria-label="Carrusel de servicios" tabindex="0">
+      <div class="mv-viewport">
+        <div class="mv-track">
+
+          <article class="mv-slide is-active" data-title="Seguridad Industrial">
+            <div class="mv-media" style="background-image:url('imagenes/seguridad1.jpg');"></div>
+            <div class="mv-overlay">
+              <div class="mv-content">
+                <h2 data-i18n="svc.slide1.title">Seguridad Industrial</h2>
+                <p data-i18n="svc.slide1.text">
+                  Programa enfocado en la identificación de riesgos, aplicación de normas de seguridad y prevención de accidentes, promoviendo entornos
+                  de trabajo seguros y eficientes.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="mv-slide" data-title="Seguridad">
+            <div class="mv-media" style="background-image:url('imagenes/seguridad2.jpg');"></div>
+            <div class="mv-overlay">
+              <div class="mv-content">
+                <h2 data-i18n="svc.slide2.title">Seguridad</h2>
+                <p data-i18n="svc.slide2.text">
+                  Programa de Capacitación orientada a fortalecer la cultura de la seguridad, el autocuidado y las buenas prácticas para reducir
+                  incidentes y proteger al personal y las instalaciones.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="mv-slide" data-title="Operación de Máquinas">
+            <div class="mv-media" style="background-image:url('imagenes/seguridad3.jpeg');"></div>
+            <div class="mv-overlay">
+              <div class="mv-content">
+                <h2 data-i18n="svc.slide3.title">Operación de Máquinas y Herramientas</h2>
+                <p data-i18n="svc.slide3.text">
+                  Programa con Formación teórica y práctica para el uso correcto y seguro de máquinas y herramientas, minimizando riesgos y optimizando el
+                  desempeño operativo.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="mv-slide" data-title="Electricidad">
+            <div class="mv-media" style="background-image:url('imagenes/seguridad4.png');"></div>
+            <div class="mv-overlay">
+              <div class="mv-content">
+                <h2 data-i18n="svc.slide4.title">Electricidad General</h2>
+                <p data-i18n="svc.slide4.text">
+                  Programa diseñado para comprender los principios básicos de la electricidad, el manejo seguro de instalaciones eléctricas y la prevención de
+                  riesgos eléctricos.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="mv-slide" data-title="Salud">
+            <div class="mv-media" style="background-image:url('imagenes/seguridad5.jpg');"></div>
+            <div class="mv-overlay">
+              <div class="mv-content">
+                <h2 data-i18n="svc.slide5.title">Salud</h2>
+                <p data-i18n="svc.slide5.text">
+                  Programa de Capacitación enfocada en el cuidado integral de la salud del trabajador, promoviendo hábitos preventivos y la detección oportuna
+                  de riesgos laborales.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="mv-slide" data-title="Higiene y Seguridad">
+            <div class="mv-media" style="background-image:url('imagenes/seguridad6.webp');"></div>
+            <div class="mv-overlay">
+              <div class="mv-content">
+                <h2 data-i18n="svc.slide6.title">Higiene y Seguridad en el Trabajo</h2>
+                <p data-i18n="svc.slide6.text">
+                  Programa orientado a la identificación y control de factores de riesgo físicos, químicos y biológicos, garantizando condiciones laborales
+                  seguras y saludables.
+                </p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <!-- Controles -->
+      <button class="mv-btn mv-prev" type="button"
+        aria-label="Anterior"
+        data-i18n="svc.controls.prev"
+        data-i18n-attr="aria-label">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <button class="mv-btn mv-next" type="button"
+        aria-label="Siguiente"
+        data-i18n="svc.controls.next"
+        data-i18n-attr="aria-label">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
+      <div class="mv-dots" role="tablist" aria-label="Indicadores del carrusel"></div>
+
+      <!-- Barra items -->
+      <div class="svc-items" aria-label="Servicios (indicadores)">
+        <button class="svc-item is-active" type="button" data-slide="0" data-i18n="svc.items.0">
+          <i class="fa-solid fa-hard-hat"></i><span data-i18n="svc.items.0.label">Seguridad Industrial</span>
+        </button>
+        <button class="svc-item" type="button" data-slide="1" data-i18n="svc.items.1">
+          <i class="fa-solid fa-shield-halved"></i><span data-i18n="svc.items.1.label">Seguridad</span>
+        </button>
+        <button class="svc-item" type="button" data-slide="2" data-i18n="svc.items.2">
+          <i class="fa-solid fa-gears"></i><span data-i18n="svc.items.2.label">MyH</span>
+        </button>
+        <button class="svc-item" type="button" data-slide="3" data-i18n="svc.items.3">
+          <i class="fa-solid fa-bolt-lightning"></i><span data-i18n="svc.items.3.label">Electricidad</span>
+        </button>
+        <button class="svc-item" type="button" data-slide="4" data-i18n="svc.items.4">
+          <i class="fa-solid fa-heart-circle-plus"></i><span data-i18n="svc.items.4.label">Salud</span>
+        </button>
+        <button class="svc-item" type="button" data-slide="5" data-i18n="svc.items.5">
+          <i class="fa-solid fa-first-aid"></i><span data-i18n="svc.items.5.label">Higiene</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====== 4) Contacto ====== -->
+    <section class="contacto" id="contacto" aria-label="Sección de contacto">
+      <div class="contacto-wrap">
+        <header class="contacto-head">
+          <h2 data-i18n="contact.title">Solicita tu inscripción</h2>
+          <p data-i18n="contact.subtitle">
+            Déjanos tus datos, elige tu programa y el curso específico. Te contactamos para pago e inscripción.
+          </p>
+        </header>
+
+        <div class="contacto-grid">
+          <aside class="contacto-info" aria-label="Información de contacto">
+            <div class="contacto-info-card">
+              <h3>
+                <i class="fa-solid fa-envelope"></i>
+                <span data-i18n="contact.info.title">Atención</span>
+              </h3>
+              <p data-i18n="contact.info.text">
+                Completa el formulario y en breve te responderemos con disponibilidad, costos y formas de pago.
+              </p>
+
+              <ul class="contacto-bullets">
+                <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="contact.bullets.1">Programas industriales</span></li>
+                <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="contact.bullets.2">Modalidad presencial y en línea</span></li>
+                <li><i class="fa-solid fa-circle-check"></i> <span data-i18n="contact.bullets.3">Respuesta rápida</span></li>
+              </ul>
+            </div>
+          </aside>
+
+          <form class="contacto-form" id="contactForm" action="https://formspree.io/f/TU_ENDPOINT" method="POST">
+            <div class="contacto-form-card">
+
+              <div class="contacto-row">
+                <div class="contacto-field">
+                  <label for="nombre" data-i18n="form.name.label">Nombre *</label>
+                  <input id="nombre" name="nombre" type="text"
+                    placeholder="Tu nombre completo"
+                    data-i18n="form.name.placeholder" data-i18n-attr="placeholder"
+                    required />
+                </div>
+
+                <div class="contacto-field">
+                  <label for="telefono" data-i18n="form.phone.label">Teléfono *</label>
+                  <input id="telefono" name="telefono" type="tel"
+                    placeholder="Ej. 81 1234 5678"
+                    data-i18n="form.phone.placeholder" data-i18n-attr="placeholder"
+                    required />
+                </div>
+              </div>
+
+              <div class="contacto-row">
+                <div class="contacto-field">
+                  <label for="email" data-i18n="form.email.label">Correo *</label>
+                  <input id="email" name="email" type="email"
+                    placeholder="tucorreo@ejemplo.com"
+                    data-i18n="form.email.placeholder" data-i18n-attr="placeholder"
+                    required />
+                </div>
+
+                <div class="contacto-field">
+                  <label for="empresa" data-i18n="form.company.label">Empresa (opcional)</label>
+                  <input id="empresa" name="empresa" type="text"
+                    placeholder="Empresa / Planta / Área"
+                    data-i18n="form.company.placeholder" data-i18n-attr="placeholder" />
+                </div>
+              </div>
+
+              <div class="contacto-row">
+                <div class="contacto-field">
+                  <label for="programa" data-i18n="form.program.label">Programa *</label>
+                  <select id="programa" name="programa" required>
+                    <option value="" selected disabled data-i18n="form.program.option.default">Selecciona un programa…</option>
+                  </select>
+                </div>
+
+                <div class="contacto-field">
+                  <label for="curso" data-i18n="form.course.label">Curso *</label>
+                  <select id="curso" name="curso" required disabled>
+                    <option value="" selected disabled data-i18n="form.course.option.default">Primero elige un programa…</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="contacto-field">
+                <label for="comentarios" data-i18n="form.comments.label">Comentarios</label>
+                <textarea id="comentarios" name="comentarios" rows="5"
+                  placeholder="Cuéntanos tu horario preferido, modalidad (presencial/en línea), ciudad, etc."
+                  data-i18n="form.comments.placeholder" data-i18n-attr="placeholder"></textarea>
+              </div>
+
+              <input type="hidden" name="_subject" value="Nuevo contacto - Cursos RC" />
+
+              <div class="contacto-actions">
+                <button class="contacto-btn" type="submit">
+                  <i class="fa-solid fa-paper-plane"></i>
+                  <span data-i18n="form.submit.button">Enviar solicitud</span>
+                </button>
+                <p class="contacto-legal" data-i18n="form.legal">
+                  Al enviar aceptas ser contactado para información del curso y proceso de pago.
+                </p>
+              </div>
+
+              <div class="contacto-status" id="contactStatus" aria-live="polite"></div>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <!-- JS externos -->
+  <script src="load-components.js" defer></script>
+  <script src="back-to-top.js" defer></script>
+  <script src="header-announcement.js" defer></script>
+  <script src="lang.js" defer></script>
+  <script src="main.js" defer></script>
+  <script src="contact.js" defer></script>
+
+</body>
+
+</html>

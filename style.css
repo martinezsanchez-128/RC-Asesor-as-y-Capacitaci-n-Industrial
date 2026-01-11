@@ -1,0 +1,1064 @@
+/* =========================================================
+   RESET
+========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+
+/* =========================================================
+   CARRUSEL INSTITUCIONAL (PREMIUM + CAJA CENTRADA)
+========================================================= */
+.mv-carousel {
+  --brand: rgba(47, 93, 90, 1);
+  --brandSoft: rgba(47, 93, 90, 0.55);
+  --gold: rgba(255, 215, 0, 0.22);
+
+  position: relative;
+  width: 100%;
+  background: #f8f8f8;
+  padding: 30px 0 10px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.mv-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.mv-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(.2,.9,.2,1);
+  will-change: transform;
+}
+
+.mv-slide {
+  position: relative;
+  min-width: 100%;
+  height: clamp(420px, 60vh, 640px);
+  overflow: hidden;
+}
+
+/* =========================================================
+   IMAGEN: Crossfade + zoom suave
+========================================================= */
+.mv-media {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.80) saturate(1.05);
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 0.7s ease, transform 1.2s cubic-bezier(.2,.9,.2,1);
+}
+
+.mv-slide.is-active .mv-media {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+/* =========================================================
+   OVERLAY "CORTINA" + CENTRADO TOTAL
+========================================================= */
+.mv-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(18px, 4vw, 46px);
+}
+
+.mv-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to left,
+    rgba(47, 93, 90, 0.80),
+    rgba(47, 93, 90, 0.40),
+    rgba(47, 93, 90, 0.15)
+  );
+  transform: translateX(18px);
+  opacity: 0;
+  transition: transform 0.7s cubic-bezier(.2,.9,.2,1), opacity 0.6s ease;
+}
+
+.mv-slide.is-active .mv-overlay::before {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* =========================================================
+   CAJA (centrada)
+========================================================= */
+.mv-content {
+  position: relative;
+  width: min(760px, 92%);
+  background: rgba(47, 93, 90, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  padding: clamp(16px, 2.6vw, 26px);
+  color: #fff;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.24);
+  text-align: center;
+}
+
+/* Tipografía */
+.mv-content h2 {
+  font-size: clamp(22px, 2.4vw, 34px);
+  margin-bottom: 12px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+
+.mv-content p {
+  font-size: clamp(14px, 1.35vw, 17px);
+  line-height: 1.65;
+  opacity: 0.98;
+}
+
+/* =========================================================
+   ENTRADA DESDE FUERA DE LA PANTALLA (MÁS DRAMÁTICO)
+========================================================= */
+.mv-content {
+  opacity: 0;
+  transform: translateX(120vw);
+  pointer-events: none;
+}
+
+.mv-content.mv-enter {
+  pointer-events: auto;
+  animation: mvEnterRight 0.82s cubic-bezier(.2,.9,.2,1) forwards;
+}
+
+@keyframes mvEnterRight {
+  0%   { opacity: 0; transform: translateX(120vw); }
+  65%  { opacity: 1; transform: translateX(-12px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .mv-track { transition: none; }
+  .mv-media { transition: none; transform: none; opacity: 1; }
+  .mv-overlay::before { transition: none; transform: none; opacity: 1; }
+  .mv-content {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* =========================================================
+   CONTROLES (flechas) - desktop/tablet
+========================================================= */
+.mv-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(47, 93, 90, 0.65);
+  color: #fff;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  z-index: 10;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.mv-btn:hover {
+  background: rgba(47, 93, 90, 0.92);
+  transform: translateY(-50%) scale(1.06);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.25);
+}
+
+.mv-prev { left: 14px; }
+.mv-next { right: 14px; }
+
+/* =========================================================
+   DOTS
+========================================================= */
+.mv-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 0 6px;
+}
+
+.mv-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(47, 93, 90, 0.55);
+  background: rgba(47, 93, 90, 0.25);
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mv-dot.is-active {
+  background: rgba(47, 93, 90, 0.92);
+  transform: scale(1.2);
+  box-shadow: 0 0 0 4px rgba(47, 93, 90, 0.16);
+}
+
+/* =========================================================
+   VALORES (hover premium)
+========================================================= */
+.mv-values {
+  list-style: none;
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(170px, 1fr));
+  gap: 10px 14px;
+  padding: 0;
+}
+
+.mv-values li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  cursor: default;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.mv-values li::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -60%;
+  width: 60%;
+  height: 160%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  transform: rotate(18deg);
+  opacity: 0;
+  transition: left 0.5s ease, opacity 0.3s ease;
+}
+
+.mv-values i {
+  font-size: 18px;
+  opacity: 0.95;
+}
+
+.mv-values span {
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+
+.mv-values li:hover,
+.mv-values li:focus-visible {
+  transform: translateY(-4px);
+  background: rgba(47, 93, 90, 0.24);
+  border-color: rgba(255, 255, 255, 0.30);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.25),
+    0 0 0 3px rgba(47, 93, 90, 0.20),
+    0 0 22px rgba(47, 93, 90, 0.25);
+}
+
+.mv-values li:hover::after,
+.mv-values li:focus-visible::after {
+  left: 120%;
+  opacity: 1;
+}
+
+.mv-values li:hover i,
+.mv-values li:focus-visible i {
+  filter: drop-shadow(0 0 12px var(--gold));
+}
+
+/* =========================================================
+   RESPONSIVE (base)
+========================================================= */
+@media (max-width: 900px) {
+  .mv-overlay::before {
+    background: rgba(47, 93, 90, 0.58);
+  }
+
+  .mv-content {
+    width: min(760px, 95%);
+  }
+}
+
+@media (max-width: 600px) {
+  .mv-slide {
+    height: 540px;
+  }
+
+  .mv-values {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   AJUSTE ESPECÍFICO: CARTA DE VALORES MÁS COMPACTA (sin corte)
+========================================================= */
+.mv-slide[data-title="Nuestros valores"] .mv-content {
+  width: min(640px, 90%);
+  padding: 16px 18px;
+}
+
+.mv-slide[data-title="Nuestros valores"] .mv-content h2 {
+  font-size: clamp(20px, 2.2vw, 28px);
+  margin-bottom: 8px;
+}
+
+.mv-slide[data-title="Nuestros valores"] .mv-content p {
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.mv-slide[data-title="Nuestros valores"] .mv-values {
+  gap: 8px 10px;
+}
+
+.mv-slide[data-title="Nuestros valores"] .mv-values li {
+  padding: 8px 10px;
+}
+
+.mv-slide[data-title="Nuestros valores"] .mv-values i {
+  font-size: 16px;
+}
+
+.mv-slide[data-title="Nuestros valores"] .mv-values span {
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .mv-slide[data-title="Nuestros valores"] .mv-content {
+    width: 92%;
+    padding: 12px 12px;
+  }
+
+  .mv-slide[data-title="Nuestros valores"] .mv-content h2 {
+    font-size: 20px;
+  }
+
+  .mv-slide[data-title="Nuestros valores"] .mv-content p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .mv-slide[data-title="Nuestros valores"] .mv-values {
+    gap: 8px;
+  }
+
+  .mv-slide[data-title="Nuestros valores"] .mv-values li {
+    padding: 7px 10px;
+  }
+
+  .mv-slide[data-title="Nuestros valores"] .mv-values i {
+    font-size: 15px;
+  }
+
+  .mv-slide[data-title="Nuestros valores"] .mv-values span {
+    font-size: 13px;
+  }
+}
+
+/* =========================================================
+   AJUSTE ESPECÍFICO: ¿QUIÉNES SOMOS? MÁS COMPACTA (sin corte)
+========================================================= */
+@media (max-width: 600px) {
+  .mv-slide[data-title="¿Quiénes Somos?"] .mv-content {
+    width: 92%;
+    padding: 12px 12px;
+  }
+
+  .mv-slide[data-title="¿Quiénes Somos?"] .mv-content h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+  }
+
+  .mv-slide[data-title="¿Quiénes Somos?"] .mv-content p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+}
+
+/* =========================================================
+   2) SECCIÓN: CARTAS EN PIRÁMIDE INVERTIDA (CORREGIDA)
+========================================================= */
+.cards-piramide {
+  --brand: rgba(47, 93, 90, 1);
+  --brandSoft: rgba(47, 93, 90, 0.55);
+  --brandGlass: rgba(47, 93, 90, 0.46);
+
+  width: 100%;
+  background: #f8f8f8;
+  padding: 44px 16px 22px;
+}
+
+.cards-wrap {
+  width: min(1050px, 92%);
+  margin: 0 auto;
+}
+
+.cards-head {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.cards-head h2 {
+  color: rgba(47, 93, 90, 1);
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  margin-bottom: 8px;
+}
+
+.cards-head p {
+  color: rgba(0, 0, 0, 0.62);
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.55;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 18px;
+  padding-top: 10px;
+}
+
+.card-item {
+  --titleH: 64px;
+  grid-column: span 2;
+  position: relative;
+  height: 260px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(47, 93, 90, 0.18);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+  background: rgba(0, 0, 0, 0.03);
+  outline: none;
+  cursor: pointer;
+  transform: translateY(0);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.card-item.card-row2 {
+  grid-column: span 3;
+}
+
+.card-item:hover,
+.card-item:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(47, 93, 90, 0.35);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.18),
+    0 0 0 3px rgba(47, 93, 90, 0.14);
+}
+
+.card-media {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.85) saturate(1.05);
+  transform: scale(1.03);
+  transition: transform 0.9s cubic-bezier(.2, .9, .2, 1);
+}
+
+.card-item:hover .card-media,
+.card-item:focus-visible .card-media {
+  transform: scale(1.08);
+}
+
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--titleH);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+
+.card-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(47, 93, 90, 0.70),
+    rgba(47, 93, 90, 0.42),
+    rgba(47, 93, 90, 0.20)
+  );
+}
+
+.card-overlay-box {
+  position: relative;
+  width: min(520px, 92%);
+  background: rgba(47, 93, 90, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 14px;
+  color: #fff;
+  padding: 14px 14px;
+  text-align: center;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.22);
+}
+
+.card-overlay-box h3 {
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.card-overlay-box p {
+  font-size: 14px;
+  line-height: 1.55;
+  opacity: 0.98;
+}
+
+.card-item:hover .card-overlay,
+.card-item:focus-visible .card-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: var(--titleH);
+  padding: 10px 12px;
+  background: rgba(47, 93, 90, 0.85);
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-title span {
+  font-size: 15px;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .cards-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .card-item {
+    grid-column: span 2;
+    height: 250px;
+  }
+
+  .card-item.card-row2 {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-piramide {
+    padding: 34px 14px 18px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .card-item,
+  .card-item.card-row2 {
+    grid-column: auto;
+    height: 240px;
+    --titleH: 70px;
+  }
+
+  .card-overlay-box h3 {
+    font-size: 16px;
+  }
+
+  .card-overlay-box p {
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-item,
+  .card-media,
+  .card-overlay {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .card-overlay {
+    opacity: 1 !important;
+  }
+}
+
+/* =========================================================
+   3) CARRUSEL DE SERVICIOS (MISMA BASE mv-carousel)
+   ✅ CORREGIDO: SIN .svc-list (se eliminaron estilos de listas)
+   ✅ Mantiene barra de items iluminables (svc-items)
+========================================================= */
+.mv-carousel--services .mv-content {
+  width: min(820px, 94%);
+}
+
+/* (Opcional recomendado) Ajuste fino del párrafo para este carrusel */
+.mv-carousel--services .mv-content p {
+  margin-top: 10px;
+}
+
+/* barra de items (indicadores) debajo del carrusel */
+.svc-items {
+  width: min(980px, 92%);
+  margin: 8px auto 10px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  padding: 6px 0 14px;
+}
+
+.svc-item {
+  border: 1px solid rgba(47, 93, 90, 0.30);
+  background: rgba(47, 93, 90, 0.12);
+  color: rgba(47, 93, 90, 1);
+  border-radius: 12px;
+  padding: 10px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.svc-item i {
+  font-size: 18px;
+}
+
+.svc-item span {
+  font-weight: 900;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+
+/* ✅ iluminación del item activo (paleta verde/dorado) */
+.svc-item.is-active {
+  background: rgba(47, 93, 90, 0.92);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.18),
+    0 0 0 3px rgba(47, 93, 90, 0.18),
+    0 0 22px rgba(255, 215, 0, 0.18);
+}
+
+.svc-item.is-active i {
+  filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.25));
+}
+
+.svc-item:hover {
+  transform: translateY(-2px);
+  background: rgba(47, 93, 90, 0.20);
+}
+
+.svc-item.is-active:hover {
+  background: rgba(47, 93, 90, 1);
+}
+
+@media (max-width: 900px) {
+  .svc-items {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .svc-item span {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .svc-items {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding-bottom: 10px;
+  }
+
+  .svc-item {
+    padding: 10px 8px;
+  }
+
+  .svc-item span {
+    font-size: 12px;
+  }
+}
+
+/* =========================================================
+   MOBILE: ocultar flechas (solo swipe + dots)
+========================================================= */
+@media (max-width: 600px) {
+  .mv-carousel {
+    padding-bottom: 66px;
+  }
+
+  .mv-btn {
+    display: none;
+  }
+
+  .mv-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 62px;
+    padding: 0;
+  }
+}
+
+
+/* =========================================================
+/* =========================================================
+   4) CONTACTO: Formulario Programa -> Curso (glass + brand)
+   ✅ Mejorado: fondo menos luminoso + cards tipo glass oscuro
+========================================================= */
+.contacto{
+  width: 100%;
+  padding: 46px 16px 30px;
+
+  /* ✅ Fondo premium (oscuro suave) */
+  background:
+    radial-gradient(1000px 520px at 20% 10%, rgba(47, 93, 90, 0.18), transparent 55%),
+    radial-gradient(900px 520px at 80% 20%, rgba(255, 215, 0, 0.10), transparent 55%),
+    linear-gradient(to bottom, #f2f4f4 0%, #e9eeee 40%, #e6eceb 100%);
+}
+
+.contacto-wrap{
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+.contacto-head{
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.contacto-head h2{
+  color: rgba(47, 93, 90, 1);
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  margin-bottom: 8px;
+}
+
+.contacto-head p{
+  color: rgba(0, 0, 0, 0.62);
+  font-size: clamp(14px, 1.2vw, 16px);
+  line-height: 1.55;
+}
+
+.contacto-grid{
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 18px;
+  align-items: start;
+}
+
+/* =========================================================
+   Caja izquierda info (glass oscuro)
+========================================================= */
+.contacto-info-card{
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+
+  /* ✅ glass oscuro */
+  background: rgba(20, 40, 38, 0.62);
+  backdrop-filter: blur(8px);
+
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.25),
+    0 0 0 3px rgba(47, 93, 90, 0.14);
+
+  padding: 18px 18px;
+}
+
+.contacto-info-card h3{
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+
+  /* ✅ texto claro */
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.contacto-info-card p{
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.55;
+  font-size: 14px;
+}
+
+.contacto-bullets{
+  list-style: none;
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+  padding: 0;
+}
+
+.contacto-bullets li{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 10px 12px;
+
+  /* ✅ chips oscuros elegantes */
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.90);
+
+  font-weight: 900;
+  letter-spacing: 0.15px;
+}
+
+.contacto-bullets i{
+  opacity: 0.95;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.16));
+}
+
+/* =========================================================
+   Form card (glass oscuro)
+========================================================= */
+.contacto-form-card{
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+
+  /* ✅ glass oscuro */
+  background: rgba(20, 40, 38, 0.68);
+  backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.32),
+    0 0 0 3px rgba(47, 93, 90, 0.16);
+
+  padding: 18px 18px;
+}
+
+.contacto-row{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.contacto-field{
+  display: grid;
+  gap: 8px;
+}
+
+.contacto-field label{
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13px;
+  letter-spacing: 0.2px;
+}
+
+/* ✅ Inputs menos blancos */
+.contacto-field input,
+.contacto-field select,
+.contacto-field textarea{
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
+  /* glass input */
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+
+  padding: 12px 12px;
+  outline: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  font-size: 14px;
+}
+
+.contacto-field input::placeholder,
+.contacto-field textarea::placeholder{
+  color: rgba(255, 255, 255, 0.60);
+}
+
+.contacto-field textarea{
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* ✅ Focus con dorado suave */
+.contacto-field input:focus,
+.contacto-field select:focus,
+.contacto-field textarea:focus{
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 215, 0, 0.55);
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.20);
+}
+
+.contacto-field select:disabled{
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   Actions
+========================================================= */
+.contacto-actions{
+  margin-top: 12px;
+  display: grid;
+  gap: 10px;
+}
+
+/* ✅ Botón con degradado premium */
+.contacto-btn{
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 14px;
+
+  background: linear-gradient(
+    to right,
+    rgba(47, 93, 90, 0.95),
+    rgba(60, 120, 110, 1)
+  );
+
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.contacto-btn:hover{
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 16px 34px rgba(0, 0, 0, 0.35),
+    0 0 0 3px rgba(47, 93, 90, 0.22);
+}
+
+.contacto-legal{
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.70);
+  text-align: center;
+}
+
+/* ✅ Estado en claro */
+.contacto-status{
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 900;
+  text-align: center;
+  min-height: 18px;
+  color: rgba(255, 255, 255, 0.90);
+}
+
+/* =========================================================
+   FIX SELECT: evitar menú blanco (Programa / Curso)
+========================================================= */
+
+/* Select cerrado (ya lo tienes, pero afinamos color) */
+.contacto-field select{
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* Flecha del select (Chrome / Edge / Safari) */
+.contacto-field select{
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, rgba(255,255,255,0.85) 50%),
+    linear-gradient(135deg, rgba(255,255,255,0.85) 50%, transparent 50%);
+  background-position:
+    calc(100% - 18px) 50%,
+    calc(100% - 12px) 50%;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+/* =========================================================
+   Opciones desplegadas (clave del problema)
+========================================================= */
+.contacto-field select option{
+  background-color: rgba(20, 40, 38, 0.95); /* oscuro */
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Hover / seleccionado (Windows + Chrome) */
+.contacto-field select option:hover,
+.contacto-field select option:checked{
+  background-color: rgba(47, 93, 90, 1);
+  color: #ffffff;
+}
+
+/* Placeholder deshabilitado */
+.contacto-field select option:disabled{
+  color: rgba(255,255,255,0.55);
+}
+
+
+/* Responsive */
+@media (max-width: 900px){
+  .contacto-grid{
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px){
+  .contacto{
+    padding: 34px 14px 22px;
+  }
+
+  .contacto-row{
+    grid-template-columns: 1fr;
+  }
+}

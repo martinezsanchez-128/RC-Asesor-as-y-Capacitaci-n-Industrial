@@ -1,0 +1,292 @@
+/* =========================================================
+   INSTRUCTORES - Layout tipo "About" (texto izq + foto der)
+   ✅ Nueva paleta (blanco + teal + azul)
+   ✅ Fondo claro como tu screenshot
+========================================================= */
+
+:root{
+  --rc-blue: #007BFF;
+  --rc-teal: #2f5d5a;
+  --rc-teal-soft: rgba(47,93,90,.16);
+  --rc-teal-soft2: rgba(47,93,90,.24);
+  --rc-bg: #ffffff;                 /* ✅ fondo blanco (como pediste) */
+  --rc-panel: rgba(255,255,255,.72);
+  --rc-border: rgba(0,0,0,.14);
+  --rc-shadow: 0 8px 20px rgba(0,0,0,.14);
+  --rc-shadow2: 0 12px 26px rgba(0,0,0,.18);
+  --rc-text: #101214;
+  --rc-muted: rgba(0,0,0,.70);
+}
+
+/* Página */
+.inst-page{
+  width: 100%;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 620px at 18% 10%, rgba(47,93,90,.10), transparent 55%),
+    radial-gradient(900px 520px at 82% 14%, rgba(0,123,255,.08), transparent 58%),
+    linear-gradient(to bottom, var(--rc-bg), var(--rc-bg));
+}
+
+/* Contenedor */
+.inst-wrap{
+  width: min(1150px, 92%);
+  margin: 0 auto;
+}
+
+/* Sección principal */
+.inst-about{
+  padding: 34px 16px 44px;
+}
+
+/* Título centrado arriba */
+.inst-title{
+  text-align: center;
+  color: var(--rc-teal);
+  font-weight: 900;
+  letter-spacing: .35px;
+  font-size: clamp(22px, 2.4vw, 34px);
+  margin: 10px 0 26px;
+}
+
+/* Grid principal (izq texto / der foto) */
+.inst-grid{
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: 26px;
+  align-items: center;
+}
+
+/* =========================
+   Texto (panel tipo vidrio)
+========================= */
+.inst-text{
+  border-radius: 18px;
+  background: var(--rc-panel);
+  border: 1px solid var(--rc-border);
+  box-shadow: var(--rc-shadow);
+  backdrop-filter: blur(10px);
+
+  padding: 22px 22px;
+}
+
+.inst-name{
+  color: var(--rc-text);
+  font-size: clamp(22px, 2.2vw, 32px);
+  font-weight: 900;
+  margin: 0 0 6px 0;
+}
+
+.inst-role{
+  margin: 0 0 16px 0;
+  color: var(--rc-muted);
+  font-weight: 800;
+  letter-spacing: .2px;
+  font-size: 13px;
+}
+
+/* Párrafos */
+.inst-paragraphs{
+  display: grid;
+  gap: 12px;
+  max-width: 820px;
+}
+
+.inst-paragraphs p{
+  margin: 0;
+  color: rgba(0,0,0,.78);
+  line-height: 1.75;
+  font-size: 14px;
+}
+
+/* Acciones */
+.inst-actions{
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Botones */
+.inst-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease, background .2s ease, border-color .2s ease;
+}
+
+/* Principal (teal) */
+.inst-btn--primary{
+  border: 1px solid rgba(47,93,90,.22);
+  color: #fff;
+  background: linear-gradient(to right, rgba(47,93,90,.95), rgba(60,120,110,1));
+  box-shadow: var(--rc-shadow);
+}
+
+.inst-btn--primary:hover{
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: var(--rc-shadow2);
+}
+
+/* (si algún día quieres uno azul) */
+.inst-btn--blue{
+  border: 1px solid rgba(0,123,255,.25);
+  color: #fff;
+  background: linear-gradient(to right, rgba(0,123,255,.95), rgba(0,99,214,1));
+  box-shadow: var(--rc-shadow);
+}
+
+.inst-btn--blue:hover{
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: var(--rc-shadow2);
+}
+
+/* =========================
+   Avatar (círculo + foto)
+========================= */
+.inst-avatar{
+  display: grid;
+  place-items: center;
+  padding: 10px 0;
+}
+
+.inst-avatar__ring{
+  position: relative;
+  width: min(360px, 90%);
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+}
+
+/* Círculo de fondo */
+.inst-avatar__circle{
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--rc-teal);
+
+  box-shadow:
+    0 20px 46px rgba(0,0,0,.18),
+    0 0 0 10px rgba(47,93,90,.18),
+    0 0 0 20px rgba(0,123,255,.10);
+}
+
+/* Halo azul/teal alrededor (diseño) */
+.inst-avatar__ring::before{
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, rgba(0,123,255,.18), transparent 62%),
+    radial-gradient(circle, rgba(47,93,90,.16), transparent 68%);
+  z-index: 0;
+}
+
+/* Imagen (PNG sin fondo) */
+.inst-avatar__img{
+  position: relative;
+  z-index: 1;
+
+  width: 122%;
+  height: auto;
+  object-fit: contain;
+
+  transform: translateY(10px);
+  filter:
+    drop-shadow(0 22px 36px rgba(0,0,0,.25))
+    drop-shadow(0 0 26px rgba(0,123,255,.12));
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 900px){
+  .inst-grid{
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .inst-avatar{
+    order: -1; /* foto arriba en móvil */
+  }
+
+  .inst-avatar__ring{
+    width: min(320px, 86%);
+  }
+
+  .inst-avatar__img{
+    width: 118%;
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 600px){
+  .inst-about{
+    padding: 26px 14px 34px;
+  }
+
+  .inst-paragraphs p{
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .inst-actions{
+    gap: 10px;
+  }
+
+  .inst-btn{
+    width: 100%;
+  }
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce){
+  .inst-btn{
+    transition: none !important;
+  }
+}
+
+
+/* =========================================================
+   REVEAL INDIVIDUAL (más lejos + más lento)
+========================================================= */
+
+.reveal{
+  opacity: 0;
+  transform: translateY(120px); /* ✅ viene desde más abajo */
+  transition:
+    opacity 1100ms ease,
+    transform 1100ms cubic-bezier(.16,.84,.44,1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ajuste fino para párrafos */
+.inst-paragraphs p.reveal{
+  transition-delay: 0ms; /* el stagger lo controla JS */
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce){
+  .reveal{
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

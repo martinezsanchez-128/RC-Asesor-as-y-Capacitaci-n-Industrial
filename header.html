@@ -1,0 +1,121 @@
+<!-- ====== HEADER COMPONENT ====== -->
+
+<!-- Back to top CSS (compartido) -->
+
+
+<header class="site-header">
+  <!-- ====== Barra de noticias ====== -->
+  <div class="menu-noticias">
+    <div class="carrusel-noticias">
+      <button
+        class="flecha-izquierda"
+        type="button"
+        aria-label="Noticia anterior"
+        data-i18n="news.prev"
+        data-i18n-attr="aria-label"
+      >&#10094;</button>
+
+      <div class="contenedor-noticias" aria-live="polite" aria-atomic="true">
+        <article class="noticia noticia-activa">
+          <p data-i18n="news.item1">
+            Contáctanos por Teléfono: Monterrey: (81) 81.89.07.20
+          </p>
+        </article>
+
+        <article class="noticia">
+          <p data-i18n="news.item2">¡Cambia tu futuro ahora!</p>
+        </article>
+      </div>
+
+      <button
+        class="flecha-derecha"
+        type="button"
+        aria-label="Siguiente noticia"
+        data-i18n="news.next"
+        data-i18n-attr="aria-label"
+      >&#10095;</button>
+    </div>
+  </div>
+
+  <!-- ====== Navbar ====== -->
+  <nav
+    class="main-nav"
+    aria-label="Navegación principal"
+    data-i18n="nav.aria"
+    data-i18n-attr="aria-label"
+  >
+    <!-- ✅ Logo -->
+    <a
+      class="logo"
+      href="#inicio"
+      aria-label="Ir al inicio"
+      data-i18n="nav.goHome"
+      data-i18n-attr="aria-label"
+    >
+      <img
+        src="imagenes/RC1.jpg"
+        alt="Logo de RC Asesorías y Capacitación Industrial"
+        data-i18n="nav.logoAlt"
+        data-i18n-attr="alt"
+      >
+
+      <span class="logo-text">
+        <p data-i18n="brand.line1">Asesorías y Capacitación</p>
+        <p data-i18n="brand.line2">Industrial.</p>
+      </span>
+    </a>
+
+    <!-- Toggle -->
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-label="Abrir menú"
+      aria-controls="primary-menu"
+      aria-expanded="false"
+      data-i18n="nav.openMenu"
+      data-i18n-attr="aria-label"
+    >
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+
+    <div class="nav-panel" id="primary-menu">
+      <ul class="menu">
+        <li><a href="index.html" data-i18n="nav.home">RC Inicio</a></li>
+        <li><a href="programas.html" data-i18n="nav.programs">Programas</a></li>
+        <li>
+          <a href="index.html#servicios-especializados" data-i18n="nav.specialized">
+            Servicios Especializados
+          </a>
+        </li>
+        <li><a href="porquerc.html" data-i18n="nav.whyUs">¿Por qué elegirnos?</a></li>
+        <li><a href="instructores.html" data-i18n="nav.instructors">Instructores</a></li>
+        <li><a href="index.html#contacto" data-i18n="nav.contact">Contacto</a></li>
+      </ul>
+
+      <!-- Language switcher -->
+      <div class="language-switcher">
+        <div class="selected-lang">
+          <span data-i18n="lang.current">ES</span> ▼
+        </div>
+        <ul class="lang-options">
+          <li data-lang="ES"><img src="imagenes/mexico.png" alt="ES">ES</li>
+          <li data-lang="EN"><img src="imagenes/ingles.png" alt="EN">EN</li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ====== Back to top (inyectado globalmente) ====== -->
+<a
+  class="back-to-top"
+  href="#"
+  aria-label="Volver arriba"
+  title="Volver arriba"
+>
+  <i class="fa-solid fa-arrow-up"></i>
+</a>
+
+
